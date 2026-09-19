@@ -96,6 +96,10 @@
 #define USE_I2C_DEVICE_1
 #define I2C1_SCL PB6
 #define I2C1_SDA PB7
+// External I2C on the GPS connector, board rev 2.0 and later (rev 1.3 shared I2C1)
+#define USE_I2C_DEVICE_4
+#define I2C4_SCL PD12
+#define I2C4_SDA PD13
 
 // Barometer (Infineon DPS368)
 #define USE_BARO

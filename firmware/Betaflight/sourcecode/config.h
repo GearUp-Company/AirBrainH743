@@ -69,6 +69,13 @@
 #define UART8_RX_PIN PE0 
 #define I2C1_SCL_PIN PB6
 #define I2C1_SDA_PIN PB7
+
+// External I2C on the GPS connector, board rev 2.0 and later (rev 1.3 boards shared I2C1
+// with the onboard sensors on that connector). Onboard mag and baro stay on I2C1; for a
+// compass on the GPS connector set mag_i2c_device = 4.
+#define USE_I2C_DEVICE_4
+#define I2C4_SCL_PIN PD12
+#define I2C4_SDA_PIN PD13
 #define LED0_PIN PB15     // BLUE
 #define LED1_PIN PD11     // GREEN
 #define LED2_PIN PD15     // RED

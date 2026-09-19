@@ -62,3 +62,35 @@ targets:
           EEPROM over bidirectional DShot (DSHOT_BIDIR_EDT) does not identify the
           ESC (stays Unknown); the v1.17.0 option QGC offers for this board 404s
           on the server.
+
+  - target: betaflight
+    status: shipped (AIRBRAINH743 in betaflight/config, factory image 4.5.3 of 2025-11-24)
+    workstreams:
+      - id: gps-port-i2c4-firmware-gap
+        opened: 2026-09-19
+        status: sources modified and built, PR not opened, factory image not rebuilt
+        summary: >-
+          Board rev 2.0 (never built yet, 300 in preparation) routes the GPS connector I2C to
+          PD12/PD13 = I2C4; rev 1.3 shared I2C1 with the onboard mag and baro. The Betaflight
+          config, the factory image, the ArduPilot hwdef and the INAV target define no bus on
+          those pins; only PX4 has I2C4 external. Found by the 2026-09-19 independent
+          verification, record in the vault 50-Resources/20-Operations/.
+        done:
+          - "betaflight: USE_I2C_DEVICE_4 + I2C4 PD12/PD13 added to configs/AIRBRAINH743/config.h; AIRBRAINH743 builds clean (2026.6.0-alpha tree); PR branch airbrainh743-i2c4 in /home/a/GIT/betaflight-config at configs/GEUP/AIRBRAINH743/config.h (upstream path since 2026-09), commit a778e41, not pushed"
+          - "ardupilot: I2C_ORDER I2C1 I2C4, PD12/PD13 I2C4, HAL_I2C_INTERNAL_MASK 1; generator emits HAL_I2C4_CONFIG on AF4; branch airbrainh743-i2c4 in /home/a/GIT/ardupilot, copter build see .fw-pm/log"
+          - "inav: USE_I2C_DEVICE_4 + I2C4 pins in firmware/INAV/sourcecode/target.h, not built (no INAV tree locally)"
+          - "vendor copies firmware/Ardupilot/sourcecode/hwdef.dat and firmware/Betaflight/sourcecode/config.h carry the same edit"
+        next:
+          - "owner decision: firmware route (these PRs plus a rebuilt factory image, on which Betaflight version) or hardware revert of J3 to I2C1"
+          - "open the two upstream PRs after the phase_9 gate (build on pinned toolchain, CONTRIBUTING at source, leak-gate on body)"
+          - "rebuild manufacturing/airbrain_h743.bin from a config that carries I2C4 before the first rev 2.0 board is flashed"
+          - "rename the /I2C2_* nets and the pcb-pm plan text to I2C4 (record correction, no electrical change)"
+          - "rev 1.3 boards: PD12/PD13 unconnected, bus scan finds nothing, confirm no boot-time penalty on a field board"
+
+  - target: inav
+    status: vendor target only (firmware/INAV/sourcecode), not upstream
+    workstreams:
+      - id: gps-port-i2c4-firmware-gap
+        opened: 2026-09-19
+        status: target.h edited, not built
+        summary: same gap and same fix as the betaflight workstream of the same id
